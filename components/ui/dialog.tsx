@@ -1,0 +1,5 @@
+"use client";
+import * as Dialog from "@radix-ui/react-dialog";
+import {X} from "lucide-react";
+import type {ReactNode} from "react";
+export function Modal({open,onOpenChange,title,description,children}:{open:boolean;onOpenChange:(v:boolean)=>void;title:string;description?:string;children:ReactNode}){return <Dialog.Root open={open} onOpenChange={onOpenChange}><Dialog.Portal><Dialog.Overlay className="fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-sm"/><Dialog.Content className="fixed z-50 left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[min(94vw,510px)] max-h-[88vh] overflow-y-auto rounded-xl border border-border bg-card p-6 shadow-2xl"><div className="flex justify-between items-center gap-3"><Dialog.Title className="text-lg font-bold">{title}</Dialog.Title><Dialog.Close className="icon-btn" aria-label="Close dialog"><X size={18}/></Dialog.Close></div><Dialog.Description className="text-sm text-muted mt-1 mb-5">{description||"Manage workspace information."}</Dialog.Description>{children}</Dialog.Content></Dialog.Portal></Dialog.Root>}
